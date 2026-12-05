@@ -1,0 +1,35 @@
+============================================
+DrivePull Pro for After Effects (v1.2.0)
+============================================
+
+Thank you for purchasing DrivePull Pro!
+
+INSTALLATION: Use the ZXP File (Recommended)
+You can install the enclosed 'DrivePullPro_v1.2.0_Signed.zxp' using any Adobe Extension manager, such as:
+- Anastasiy's Extension Manager (Free)
+- AEScripts + AEPlugins ZXP Installer (Free)
+Simply drag and drop the `.zxp` file into the installer and restart After Effects.
+
+
+ALTERNATIVE QUICK INSTALL INSTRUCTIONS:
+If you do not have an extension installer, use these 1-click install scripts:
+
+For Windows:
+1. Double-click the "Install_Windows.bat" file.
+2. If prompted by Windows Defender, click "More Info" -> "Run anyway".
+3. A command window will pop up confirming installation.
+4. Open After Effects, go to Window -> Extensions -> DrivePull Pro.
+
+For Mac:
+1. Double-click the "Install_Mac.command" file.
+2. If macOS blocks it, Go to System Settings -> Privacy & Security and allow it.
+3. A terminal window will confirm installation.
+4. Open After Effects, go to Window -> Extensions -> DrivePull Pro.
+
+MANUAL INSTALLATION:
+If none of the above work, manually copy the "DrivePullPro" folder to:
+Windows: C:\Users\<YourUser>\AppData\Roaming\Adobe\CEP\extensions\
+Mac: ~/Library/Application Support/Adobe/CEP/extensions/
+
+Enjoy your pure creative flow!
+- KyzenScripts

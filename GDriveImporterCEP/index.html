@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DrivePull — by Solisk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <!-- TOP PROGRESS BAR -->
+    <div id="progressBar">
+        <div id="progressFill"></div>
+    </div>
+
+    <!-- TOOLBAR -->
+    <div id="toolbar">
+        <div id="logo-branding">
+            <div class="animated-logo-wrap">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    class="logo-svg">
+                    <rect class="file-card f1" x="4" y="2" width="10" height="14" rx="2" fill="url(#blueGrad)" />
+                    <rect class="file-card f2" x="7" y="5" width="10" height="14" rx="2" fill="url(#blueGrad)" />
+                    <rect class="file-card f3" x="10" y="8" width="10" height="14" rx="2" fill="url(#blueGrad)" />
+                    <path class="pull-arrow" d="M14 15L14 20M14 20L11 17M14 20L17 17" stroke="white" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    <defs>
+                        <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#4facfe" />
+                            <stop offset="100%" style="stop-color:#00f2fe" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <span class="app-name-label">DrivePull</span>
+        </div>
+
+        <button id="backBtn" class="icon-btn" title="Go Back" style="width:24px; opacity:0.6">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
+            </svg>
+        </button>
+
+        <div id="addrBarWrap">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+            </svg>
+            <input id="addrBar" type="text" placeholder="Paste Drive link or search..." spellcheck="false" />
+        </div>
+
+        <button id="goBtn" class="pill-btn">Open</button>
+
+        <button id="viewToggleBtn" class="icon-btn" title="Toggle view">
+            <svg id="viewIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3 3h7v7H3zm0 11h7v7H3zm11-11h7v7h-7zm0 11h7v7h-7z" />
+            </svg>
+        </button>
+
+        <button id="settingsBtn" class="icon-btn" title="Settings" style="margin-left: auto;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23-.41-.12-.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
+            </svg>
+        </button>
+
+        <button id="loginBtn" class="icon-btn" title="Login / Account">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z" />
+            </svg>
+        </button>
+    </div>
+
+    <!-- FAILOVER BANNER (Shown when VPS/Proxy is unreachable) -->
+    <div id="failoverBanner" style="display:none; background:rgba(245,158,11,0.12); border-bottom:1px solid rgba(245,158,11,0.3); padding:6px 12px; font-size:11px; color:#fbbf24; align-items:center; justify-content:space-between; gap:8px;">
+        <span id="failoverMsg">⚠️ Server unreachable (VPS offline).</span>
+        <button id="switchLocalBannerBtn" class="pill-btn small" style="background:#f59e0b; color:#000; font-weight:600; padding:3px 10px;">Switch to Local</button>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div id="filterBar">
+        <div id="viewTabs">
+            <button class="tab-btn active" data-tab="recent">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M13 3a9 9 0 1 0 0 18A9 9 0 0 0 13 3zm0 16c-3.86 0-7-3.14-7-7s3.14-7 7-7 7 3.14 7 7-3.14 7-7 7zm.5-11H12v6l5.25 3.15.75-1.23-4.5-2.67V8z" />
+                </svg>
+                Recent
+            </button>
+            <button class="tab-btn" data-tab="fav">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                </svg>
+                Favorites
+            </button>
+            <button class="tab-btn" data-tab="queue">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+                </svg>
+                Downloads
+            </button>
+        </div>
+
+        <div id="typeFilters">
+            <button class="chip active" data-type="all">All</button>
+            <button class="chip" data-type="folder">📁</button>
+            <button class="chip" data-type="video">🎥</button>
+            <button class="chip" data-type="image">🖼️</button>
+            <button class="chip" data-type="audio">🎵</button>
+            <button class="chip" data-type="doc">📄</button>
+        </div>
+    </div>
+
+    <!-- BREADCRUMB / HEADER -->
+    <div id="breadcrumb">
+        <div id="breadTitle">
+            <div id="breadText">Recent History</div>
+            <div id="statusMsg">Ready</div>
+        </div>
+
+        <div id="headActions">
+            <button id="refreshBtn" class="icon-btn small" title="Refresh">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" />
+                </svg>
+            </button>
+            <button id="mainStarBtn" title="Favorite this folder" style="display:none">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                </svg>
+            </button>
+        </div>
+
+        <div id="progressWrap" style="display:none">
+            <div id="globalProgressBar">
+                <div id="globalProgressFill"></div>
+            </div>
+            <span id="progressPct">0%</span>
+        </div>
+    </div>
+
+    <!-- MAIN -->
+    <div id="main">
+
+        <!-- GRID -->
+        <div id="gridScroll">
+            <div id="grid"></div>
+            <div id="emptyState" style="display:none">
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="currentColor" opacity=".25">
+                    <path d="M20 6h-8l-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z" />
+                </svg>
+                <p id="emptyMsg">No files found</p>
+            </div>
+        </div>
+
+        <!-- INSPECTOR -->
+        <div id="inspector">
+            <div id="thumbWrap">
+                <div id="thumbPlaceholder">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor" opacity=".25">
+                        <path
+                            d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z" />
+                    </svg>
+                    <span>No preview</span>
+                </div>
+                <img id="thumbImg" src="" alt="Preview" style="display:none" />
+            </div>
+
+            <div id="fileInfo">
+                <div id="fileName">Select a file</div>
+                <div id="fileMeta"></div>
+            </div>
+
+            <div id="importActions">
+                <button id="importBtn" disabled>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+                    </svg>
+                    <span id="importBtnLabel">Import Asset</span>
+                </button>
+            </div>
+
+            <!-- AUDIO PREVIEW -->
+            <div id="audioPreview"
+                style="display:none; margin-top: 15px; padding: 15px; background: rgba(0,0,0,0.2); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05);">
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <button id="playPreviewBtn" class="icon-btn"
+                        style="background: var(--accent); color: white; border-radius: 50%; width: 32px; height: 32px;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8 5v14l11-7z" />
+                        </svg>
+                    </button>
+                    <div style="flex:1">
+                        <div id="previewLabel"
+                            style="font-size:9px; font-weight:700; opacity:0.6; margin-bottom:4px; text-transform:uppercase;">
+                            Live Preview</div>
+                        <div id="previewStatus" style="font-size:10px; opacity:0.4;">Ready</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOLISK WATERMARK -->
+            <div id="kyzenBrand">
+                <span class="kyzen-dot"></span>
+                <span class="kyzen-text">by <strong>Solisk</strong></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN SCREEN OVERLAY -->
+    <div id="loginScreen" class="overlay-screen" style="display:none">
+        <div id="loginStatusWrap"></div>
+        <div class="login-box">
+            <div class="login-logo-container">
+                <div class="folder-icon-wrap">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M22 19V9C22 7.89543 21.1046 7 20 7H12L10 4H4C2.89543 4 2 4.89543 2 6V19C2 20.1046 2.89543 21 4 21H20C21.1046 21 22 20.1046 22 19Z"
+                            fill="#3b82f6" />
+                    </svg>
+                </div>
+            </div>
+            <h1>DrivePull</h1>
+            <p>Access your Google Drive assets directly inside<br>After Effects with one click.</p>
+
+            <div id="googleGate">
+                <button id="startLoginBtn" class="pill-btn large">Sign in with Google</button>
+                <div style="margin-top:12px;">
+                    <button id="toggleLocalLoginBtn" class="link-btn" style="font-size:10px; opacity:0.65;">Switch to Local Auth (No Server)</button>
+                </div>
+            </div>
+
+            <div id="loginStatus" style="margin-top: 20px; font-size: 11px; font-weight: 600; min-height: 14px;"></div>
+        </div>
+        <div class="kyzen-footer-outer">by <strong>Solisk</strong></div>
+    </div>
+
+    <!-- CUSTOM MODAL -->
+    <div id="customModal" class="modal-overlay" style="display:none">
+        <div class="modal-content">
+            <h3 id="modalTitle">Confirm</h3>
+            <p id="modalBody">Are you sure?</p>
+            <div class="modal-actions">
+                <button id="modalCancel" class="modal-btn">Cancel</button>
+                <button id="modalConfirm" class="modal-btn primary">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SETTINGS MODAL -->
+    <div id="settingsModal" class="modal-overlay" style="display:none">
+        <div class="modal-content settings-content">
+            <div class="modal-header">
+                <h3>Settings</h3>
+                <button id="closeSettings" class="icon-btn small">✕</button>
+            </div>
+
+            <div class="setting-group">
+                <label>Download Location</label>
+                <div class="path-input-wrap">
+                    <input type="text" id="downloadPathInput" placeholder="Default Temp Folder" readonly />
+                    <button id="browsePathBtn" class="pill-btn small">Browse</button>
+                </div>
+                <p class="setting-hint">Files will be downloaded here before being imported into After Effects.</p>
+            </div>
+
+            <div class="setting-group">
+                <label>Connection Mode</label>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                    <span id="connectionModeLabel" style="font-size:11px; opacity:0.8;">Server (Proxy)</span>
+                    <button id="switchLocalSettingsBtn" class="pill-btn small outline">Switch to Local</button>
+                </div>
+                <p class="setting-hint">Use Local Mode if the server/VPS is offline to authenticate &amp; browse directly via Google.</p>
+            </div>
+
+            <div class="setting-group">
+                <label>Folder Navigation</label>
+                <button id="clearRecentFoldersBtn" class="pill-btn small outline">Clear Recent Folders</button>
+            </div>
+
+            <div class="setting-group">
+                <label>Download History</label>
+                <button id="clearHistoryBtn" class="pill-btn small outline">Clear Recent Downloads</button>
+            </div>
+
+            <div class="modal-footer">
+                <button id="saveSettingsBtn" class="pill-btn primary">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- IMPORT QUEUE OVERLAY -->
+    <div id="importQueue" style="display:none">
+        <div id="queueHeader">
+            <div id="queueHeaderLeft">
+                <div id="queueIconWrap">
+                    <svg id="queueIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                    </svg>
+                </div>
+                <div id="queueHeaderText">
+                    <div id="queueTitle">Downloading...</div>
+                    <div id="queueSubtitle">0 of 0 files</div>
+                </div>
+            </div>
+            <div id="queueHeaderActions"></div>
+        </div>
+        <div id="queueGlobalBar">
+            <div id="queueGlobalFill"></div>
+        </div>
+        <div id="queueList"></div>
+    </div>
+
+    <script>
+        window.onerror = function (msg, src, line) {
+            var s = document.getElementById('statusMsg');
+            if (s) { s.textContent = '❌ ' + msg + ' (line ' + line + ')'; s.style.color = '#f28b82'; }
+        };
+    </script>
+    <script src="CSInterface.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>
